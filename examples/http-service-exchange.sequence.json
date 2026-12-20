@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "HTTP-сервис Exchange → запись в регистр",
+    "locale": "ru",
+    "output": ".archify1c/sequence-http-exchange/http-exchange.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "client", "type": "external", "label": "Внешняя система", "sublabel": "HTTP-клиент" },
+    { "id": "http", "type": "backend", "label": "HTTP-сервис Exchange", "sublabel": "GET /exchange/{Версия}/GetIBParameters" },
+    { "id": "handler", "type": "backend", "label": "ПолучитьПараметрыИБ_GET", "sublabel": "HTTPService.Exchange.Module" },
+    { "id": "service", "type": "backend", "label": "ОбработатьЗаказ", "sublabel": "CommonModule.ЗаказыСервер" },
+    { "id": "reg", "type": "database", "label": "КурсыВалют", "sublabel": "Регистр сведений" }
+  ],
+  "segments": [
+    { "from": 100, "to": 190, "label": "HTTP-вызов" },
+    { "from": 195, "to": 285, "label": "Обработка и запись" }
+  ],
+  "messages": [
+    { "id": "request", "from": "client", "to": "http", "y": 120, "label": "GET /exchange/{Версия}/GetIBParameters", "variant": "emphasis" },
+    { "id": "route", "from": "http", "to": "handler", "y": 150, "label": "handlesRoute (XML → процедура)" },
+    { "id": "call", "from": "handler", "to": "service", "y": 180, "label": "calls ОбработатьЗаказ" },
+    { "id": "write", "from": "service", "to": "reg", "y": 215, "label": "writes (ЗаписатьКурс)", "variant": "emphasis" },
+    { "id": "response", "from": "handler", "to": "client", "y": 260, "label": "HTTP 200", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "http", "from": 115, "to": 265, "type": "backend" },
+    { "participant": "handler", "from": 150, "to": 250, "type": "backend" },
+    { "participant": "service", "from": 180, "to": 220, "type": "backend" },
+    { "participant": "reg", "from": 215, "to": 230, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Контекст (статический анализ)",
+      "items": [
+        "ТестоваяКонфигурация 1.0.0.1, режим совместимости Version8_3_24",
+        "Расширения отсутствуют — перехватчики расширений не анализировались",
+        "Связи подтверждены по HTTPServices/Exchange.xml и BSL-модулям фикстуры base"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Источники",
+      "items": [
+        "HTTPServices/Exchange.xml: URLTemplate ПараметрыИБ, метод GET, обработчик ПолучитьПараметрыИБ_GET",
+        "HTTPServices/Exchange/Ext/Module.bsl: ПолучитьПараметрыИБ_GET → ЗаказыСервер.ОбработатьЗаказ",
+        "CommonModules/ЗаказыСервер/Ext/Module.bsl: ЗаписатьКурс → РегистрыСведений.КурсыВалют.СоздатьМенеджерЗаписи"
+      ]
+    }
+  ]
+}

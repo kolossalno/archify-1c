@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+<Configuration uuid="11111111-1111-1111-1111-111111111111">
+  <Properties><Name>Кодировки</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Тестовая конфигурация</v8:content></v8:item></Synonym><Version>1.0.0.1</Version><CompatibilityMode>Version8_3_24</CompatibilityMode><ScriptVariant>Russian</ScriptVariant></Properties>
+  <ChildObjects>
+    <CommonModule>РусскийМодуль</CommonModule>
+    <CommonModule>БомМодуль</CommonModule>
+  </ChildObjects>
+</Configuration>
+</MetaDataObject>

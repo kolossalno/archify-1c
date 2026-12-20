@@ -1,0 +1,25 @@
+archify-1c
+==========
+
+This skill is a derivative overlay built on top of Archify and incorporates
+knowledge from two 1C:Enterprise skill collections.
+
+Third-party components and sources:
+
+1. Archify (tt-a1i/archify), version 3.4.0
+   Commit: fdca69ddb12499a0f1c9264f1857a8410bf3df49
+   License: Apache-2.0 (Apache License 2.0)
+   Files: vendor/archify/ (unmodified), including its LICENSE and NOTICE.
+
+2. cc-1c-skills (Nikolay-Shirokov/cc-1c-skills)
+   Commit: 69a6715f99f09f06aa7d29c17f184c806a408d79
+   License: MIT (Copyright (c) 2025-2026 Nick Shirokov)
+   Usage: reference knowledge about 1C XML configuration dumps and metadata.
+
+3. 1c-ssl-skills (brake71/1c-ssl-skills), BSP reference 3.1.11
+   Commit: fa76295744b7ad17bd3e0d9f504a8e473bf21a33
+   License: MIT (Copyright (c) 2026 Чекменев Дмитрий Алексеевич)
+   Usage: reference knowledge about BSP conventions and public API.
+
+All original 1C reference texts in this skill are independently written
+summaries with attribution to the sources above.

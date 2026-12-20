@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+<ConfigurationExtension uuid="55555555-5555-5555-5555-555555555555">
+  <Properties><Name>Расширение1</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Расширение 1</v8:content></v8:item></Synonym><Version>1.0.0.1</Version><CompatibilityMode>Version8_3_24</CompatibilityMode><ConfigurationExtensionCompatibilityMode>Version8_3_24</ConfigurationExtensionCompatibilityMode><ConfigurationExtensionPurpose>Customization</ConfigurationExtensionPurpose></Properties>
+  <ChildObjects>
+    <Document>Заказ</Document>
+    <Catalog>Дополнительный</Catalog>
+  </ChildObjects>
+</ConfigurationExtension>
+</MetaDataObject>

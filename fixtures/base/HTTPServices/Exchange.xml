@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+<HTTPService uuid="33333333-3333-3333-3333-333333333333">
+  <Properties><Name>Exchange</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Exchange</v8:content></v8:item></Synonym><RootURL>exchange</RootURL></Properties>
+  <ChildObjects>
+    <URLTemplate uuid="1"><Properties><Name>Версия</Name><Template>/version</Template></Properties>
+      <ChildObjects><Method uuid="11"><Properties><Name>get</Name><HTTPMethod>GET</HTTPMethod><Handler>ПолучитьВерсию_GET</Handler></Properties></Method></ChildObjects>
+    </URLTemplate>
+    <URLTemplate uuid="2"><Properties><Name>ПараметрыИБ</Name><Template>/{Версия}/GetIBParameters</Template></Properties>
+      <ChildObjects><Method uuid="21"><Properties><Name>get</Name><HTTPMethod>GET</HTTPMethod><Handler>ПолучитьПараметрыИБ_GET</Handler></Properties></Method></ChildObjects>
+    </URLTemplate>
+    <URLTemplate uuid="3"><Properties><Name>Сломанный</Name><Template>/broken/{Ид}</Template></Properties>
+      <ChildObjects><Method uuid="31"><Properties><Name>post</Name><HTTPMethod>POST</HTTPMethod><Handler>НетТакогоМетода_POST</Handler></Properties></Method></ChildObjects>
+    </URLTemplate>
+  </ChildObjects>
+</HTTPService>
+</MetaDataObject>

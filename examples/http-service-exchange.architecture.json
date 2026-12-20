@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "HTTP-сервис Exchange → запись в регистр",
+    "subtitle": "ТестоваяКонфигурация 1.0.0.1 · Version8_3_24 · фокус HTTPService.Exchange · статический анализ",
+    "locale": "ru",
+    "output": "http-service-exchange.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Внешняя система",
+      "sublabel": "HTTP-клиент"
+    },
+    {
+      "id": "exchange",
+      "type": "backend",
+      "label": "HTTP-сервис Exchange",
+      "sublabel": "GET /exchange/{Версия}/GetIBParameters"
+    },
+    {
+      "id": "orders",
+      "type": "backend",
+      "label": "ЗаказыСервер",
+      "sublabel": "ОбработатьЗаказ → ЗаписатьКурс"
+    },
+    {
+      "id": "rates",
+      "type": "database",
+      "label": "Регистр сведений КурсыВалют",
+      "sublabel": "InformationRegister"
+    }
+  ],
+  "connections": [
+    {
+      "id": "call",
+      "from": "client",
+      "to": "exchange",
+      "label": "GET /exchange/{Версия}/GetIBParameters",
+      "variant": "emphasis"
+    },
+    {
+      "id": "handler",
+      "from": "exchange",
+      "to": "orders",
+      "label": "ЗаказыСервер.ОбработатьЗаказ",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write",
+      "from": "orders",
+      "to": "rates",
+      "label": "запись (СоздатьМенеджерЗаписи)",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Подтверждённые связи",
+      "items": [
+        "handlesRoute: GET /exchange/{Версия}/GetIBParameters → ПолучитьПараметрыИБ_GET (HTTPServices/Exchange.xml, HTTPServices/Exchange/Ext/Module.bsl)",
+        "calls: ПолучитьПараметрыИБ_GET → ЗаказыСервер.ОбработатьЗаказ",
+        "writes: ЗаказыСервер.ЗаписатьКурс → InformationRegister.КурсыВалют (CommonModules/ЗаказыСервер/Ext/Module.bsl)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Контекст и ограничения",
+      "items": [
+        "Конфигурация: ТестоваяКонфигурация 1.0.0.1, режим совместимости Version8_3_24",
+        "Расширения отсутствуют (перехватчики расширений не анализировались)",
+        "Область анализа: выборочная, фокус HTTPService.Exchange; статический анализ не доказывает поведение в рантайме"
+      ]
+    }
+  ]
+}
